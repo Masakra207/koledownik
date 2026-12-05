@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; connect-src 'none'; form-action 'none'">
+  <meta name="description" content="Stwórz osobistą kolędę po polsku, razem z okładką i nagraniem.">
+  <title>Kolędownik · Kolęda dla bliskich</title>
+  <link rel="icon" href="./okladka-demo.jpg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="Kolędownik — strona główna"><span class="brand-mark" aria-hidden="true">♫</span> Kolędownik</a>
+      <span class="mode" id="mode" hidden></span>
+    </div>
+  </header>
+
+  <main class="shell studio">
+    <div class="workspace">
+      <section class="conversation" aria-labelledby="headline">
+        <h1 id="headline">Podaruj komuś<br><em>własną kolędę.</em></h1>
+        <p class="intro">Zobacz, jak z życzeń powstaje świąteczna piosenka. Wczytaj przykład i posłuchaj gotowej kolędy z okładką.</p>
+
+        <div class="conversation-body">
+          <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Rozmowa" hidden></div>
+          <form id="composer" class="composer">
+            <label id="message-label" for="message">Dla kogo tworzymy?</label>
+            <textarea id="message" rows="4" maxlength="1000" required placeholder="Dla cioci Hani, która kocha zimowe spacery z pieskiem i własnoręcznie piecze pierniki. W stylu łagodnego folku."></textarea>
+            <div class="composer-actions">
+              <button id="fill-example" class="button button-subtle" type="button" disabled><span aria-hidden="true">✦</span> Wczytaj przykład</button>
+              <button id="send" class="button button-primary" type="submit" disabled>Stwórz kolędę <span aria-hidden="true">↑</span></button>
+            </div>
+          </form>
+          <div class="below-composer">
+            <p id="form-status" role="status"></p>
+            <button type="button" id="reset" class="text-button" hidden>Zacznij od nowa</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="preview" id="preview" aria-label="Podgląd przykładowej kolędy">
+        <div class="cover-frame">
+          <img id="preview-cover" src="./okladka-demo.jpg" alt="Hania w kolorowym szaliku spaceruje z psem po zaśnieżonym parku" width="1024" height="1024">
+        </div>
+        <div class="record">
+          <button type="button" id="preview-play" class="play" aria-label="Odtwórz przykładową kolędę" aria-pressed="false"><span aria-hidden="true"></span></button>
+          <div class="record-copy">
+            <span class="record-title">Zimowy spacer z Hanią</span>
+            <span class="record-caption" id="preview-caption">Przykładowa kolęda ze śpiewem</span>
+          </div>
+          <span class="soundwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <audio id="preview-audio" src="./nagranie-demo.mp3" preload="none"></audio>
+      </aside>
+
+      <section id="result" class="result" aria-labelledby="result-title" tabindex="-1" hidden>
+        <header class="result-heading">
+          <div>
+            <p class="result-kicker" id="result-kicker"></p>
+            <h2 id="result-title"></h2>
+            <p id="result-style"></p>
+          </div>
+          <button type="button" id="copy" class="button button-outline">Kopiuj cztery rubryki</button>
+        </header>
+        <p id="copy-status" role="status"></p>
+        <div class="result-grid">
+          <div class="result-text">
+            <h3>Tekst kolędy</h3>
+            <div id="result-lyrics"></div>
+          </div>
+          <div class="result-media">
+            <section>
+              <h3>Okładka</h3>
+              <img id="result-cover" width="512" height="512" alt="" hidden>
+              <p id="cover-status" role="status"></p>
+              <a id="cover-download" class="text-button" download hidden>Pobierz okładkę</a>
+              <button id="cover-retry" type="button" class="text-button" hidden>Ponów tworzenie okładki</button>
+              <details>
+                <summary>Opis okładki</summary>
+                <p id="result-cover-description"></p>
+              </details>
+            </section>
+            <section>
+              <h3>Nagranie</h3>
+              <audio id="result-audio" controls preload="metadata" aria-label="Nagranie kolędy" hidden></audio>
+              <p id="audio-status" role="status"></p>
+              <a id="audio-download" class="text-button" download hidden>Pobierz nagranie</a>
+              <button id="audio-retry" type="button" class="text-button" hidden>Ponów tworzenie nagrania</button>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
